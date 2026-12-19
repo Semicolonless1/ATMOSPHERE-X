@@ -203,4 +203,4 @@ def run():
     print(f"Done: {len(points)} points written to {OUT_FILE}")
 
 if __name__ == "__main__":
-    run()scripts
+    run()
