@@ -1,0 +1,3 @@
+# Build tool only. Install manually from a source whose license and provenance you have reviewed.
+# This file is intentionally NOT installed automatically by any build script.
+PyInstaller==6.22.3

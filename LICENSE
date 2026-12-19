@@ -1,0 +1,21 @@
+ATMOSPHERE X — Personal Use & Commercial Licensing Terms
+Copyright (c) 2026 Semicolonless1. All Rights Reserved.
+
+1. PERMITTED PERSONAL & NON-COMMERCIAL USE (FREE)
+Permission is hereby granted, free of charge, to any individual to view, download, run, and modify this software and associated documentation files (the "Software") strictly for personal, educational, and non-commercial research purposes only.
+
+2. COMMERCIAL USE RESTRICTED (PAID LICENSE REQUIRED)
+Any commercial, business, corporate, governmental, or revenue-generating use of the Software—including, without limitation, internal company R&D, commercial SaaS integration, consulting, energy trading, aviation/UAV operations, logistics, or redistribution as part of a commercial product or service—is strictly prohibited without a prior written Commercial License Agreement and payment of applicable licensing fees to the Copyright Holder.
+
+To obtain a Commercial License, contact:
+- GitHub: https://github.com/Semicolonless1
+
+3. THIRD-PARTY DATA & ATTRIBUTION REQUIREMENTS
+This Software processes and displays public data from third-party sources. Users must comply with their respective terms (listed in LICENCJE_STRON_TRZECICH.md) and retain all attribution notices for ECMWF Open Data (CC BY 4.0), Open-Meteo.com (CC BY 4.0), and OpenStreetMap contributors (ODbL).
+
+4. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY (AS-IS)
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY OF METEOROLOGICAL DATA, AND NONINFRINGEMENT.
+
+THE SOFTWARE IS A STATISTICAL TELEMETRY AND RESEARCH TOOL ONLY. IT DOES NOT CONSTITUTE OFFICIAL METEOROLOGICAL WARNINGS, AVIATION/SAFETY CLEARANCE, OR FINANCIAL/INVESTMENT ADVICE.
+
+IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DIRECT OR INDIRECT DAMAGES, LOSS OF PROFITS, DATA LOSS, PROPERTY DAMAGE, PERSONAL INJURY, OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ANY DECISIONS OR ACTIONS TAKEN BASED ON ITS OUTPUTS. YOU ASSUME ALL RISKS ASSOCIATED WITH USING THE SOFTWARE.

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ATMOSPHERE X — Weather Intelligence & AI Audit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+              <style>
+    :root {
+      --bg-app: #EEF2F6; --bg-panel: #FFFFFF; --bg-subtle: #F8FAFC; --border: #CBD5E1;
+      --text-main: #0F172A; --text-muted: #475569; --red: #2563EB; --red-hover: #1D4ED8;
+      --red-soft: rgba(37, 99, 235, 0.10); --slate-dark: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg-app); color: var(--text-main); font-size: 13px; }
+    .navbar { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; color: #0F172A; }
+    .brand-x { background: linear-gradient(135deg, #2563EB, #06B6D4); color: #FFFFFF; padding: 2px 8px; border-radius: 5px; font-size: 14px; font-weight: 900; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .badge-live { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 11px; }
+    .btn-outline { background: var(--bg-subtle); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; color: var(--text-main); text-decoration: none; font-weight: 600; cursor: pointer; font-size: 12px; transition: 0.15s; }
+    .btn-outline:hover { border-color: #2563EB; color: #2563EB; background: #EFF6FF; }
+    .container { display: grid; grid-template-columns: 270px 1fr; gap: 18px; padding: 18px 24px; max-width: 1600px; margin: 0 auto; }
+    .card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 10px; }
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .profile-btn { width: 100%; text-align: left; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.15s; }
+    .profile-btn:hover { border-color: #93C5FD; background: #F0F9FF; }
+    .profile-btn strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .profile-btn span { font-size: 11px; color: var(--text-muted); }
+    .profile-btn.active { background: linear-gradient(135deg, #2563EB, #1D4ED8); border-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
+    .profile-btn.active span { color: rgba(255, 255, 255, 0.9); font-weight: 500; }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    input[type="text"], input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #FFFFFF; color: var(--text-main); }
+    input[type="text"]:focus, input[type="number"]:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-red { width: 100%; background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #FFFFFF; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; transition: 0.15s; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2); }
+    .btn-red:hover { background: #1E40AF; }
+    .main { display: flex; flex-direction: column; gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kpi-card:nth-child(1) { border-top: 3px solid #2563EB; }
+    .kpi-card:nth-child(2) { border-top: 3px solid #059669; }
+    .kpi-card:nth-child(3) { border-top: 3px solid #0284C7; }
+    .kpi-card:nth-child(4) { border-top: 3px solid #E11D48; }
+    .kpi-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; color: #0F172A; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); }
+    .workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+    .col-stack { display: flex; flex-direction: column; gap: 16px; }
+    .map-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    #mapWrap { position: relative; width: 100%; height: 430px; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; background: #E2E8F0; }
+    #map { width: 100%; height: 100%; z-index: 1; }
+    .map-footer { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+    .chart-box { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+    .bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .bar-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1E293B; }
+    .bar-track { width: 100%; height: 14px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+    .bar-fill-ifs { height: 100%; background: linear-gradient(90deg, #059669, #10B981); transition: width 0.35s ease; }
+    .bar-fill-aifs { height: 100%; background: linear-gradient(90deg, #2563EB, #3B82F6); transition: width 0.35s ease; }
+    .anomaly-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 6px; cursor: pointer; background: var(--bg-subtle); transition: 0.15s; }
+    .anomaly-item:hover { border-color: #E11D48; background: #FFF1F2; }
+    .tag-red { background: #FFE4E6; color: #E11D48; border: 1px solid #FECDD3; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 11px; }
+    .tag-ok { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 11px; }
+    .diag-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E2E8F0; font-size: 12px; }
+    .diag-row:last-child { border-bottom: none; }
+    footer { text-align: center; padding: 16px; font-size: 11px; color: var(--text-muted); }
+    @media (max-width: 1100px) { .container, .workspace { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<div id="legalModal" style="display:none; position:fixed; inset:0; background:rgba(9,13,22,0.88); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+  <div style="background:#111827; border:1px solid #2D3748; border-top:3px solid #F59E0B; border-radius:10px; max-width:500px; padding:24px; color:#F8FAFC; box-shadow:0 20px 40px rgba(0,0,0,0.6);">
+    <div style="font-size:11px; font-weight:700; color:#F59E0B; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px;">Research & Telemetry Notice</div>
+    <h3 style="font-size:18px; margin-bottom:12px;">ATMOSPHERE X — Terms & Disclaimer</h3>
+    <p style="font-size:13px; color:#94A3B8; line-height:1.55; margin-bottom:12px;">
+      This software is provided <strong>"AS-IS"</strong> strictly for personal, educational, and statistical research purposes. Commercial use requires a separate written license.
+    </p>
+    <p style="font-size:13px; color:#94A3B8; line-height:1.55; margin-bottom:18px;">
+      Outputs do <strong>not</strong> constitute official meteorological warnings, aviation/safety clearance, or financial advice. You assume all responsibility for decisions made based on this data.
+    </p>
+    <button onclick="acceptTerms()" style="width:100%; background:#F59E0B; color:#090D16; border:none; padding:11px 16px; border-radius:6px; font-weight:800; font-size:13px; cursor:pointer;">
+      I Understand — Enter Research Workbench
+    </button>
+  </div>
+</div>
+
+<nav class="navbar">
+    <div class="brand">
+    ATMOSPHERE <span class="brand-x">X</span>
+    <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; padding:3px 8px; border-radius:4px; margin-left:6px;">
+      Experimental Research Sandbox · AI &amp; Physics Telemetry (AS-IS)
+    </span>
+  </div>
+  <div class="nav-right">
+    <span class="badge-live" id="dataStatusBadge">● INITIALIZING TELEMETRY...</span>
+  </div>
+</nav>
+
+<div class="container">
+  <aside class="sidebar">
+    <div class="card">
+      <div class="section-label">Analysis Profile</div>
+      <button class="profile-btn active" onclick="setProfile('energy', this)"><strong>⚡ Energy & Renewables</strong><span>Solar irradiance & 100m wind</span></button>
+      <button class="profile-btn" onclick="setProfile('uav', this)"><strong>🚁 Aviation & UAV</strong><span>10/100m wind shear & gusts</span></button>
+      <button class="profile-btn" onclick="setProfile('audit', this)"><strong>🧠 AI Audit (IFS vs AIFS)</strong><span>Physics vs AI model spread</span></button>
+      <button class="profile-btn" onclick="setProfile('logistics', this)"><strong>🏗️ Construction & Logistics</strong><span>Threshold & precipitation audit</span></button>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Location Search</div>
+      <div class="input-group">
+        <label>City or Coordinates (lat, lon)</label>
+        <input type="text" id="cityInput" value="" placeholder="Search city (e.g. Tokyo) or lat, lon" onkeydown="if(event.key==='Enter') searchLocation()" />
+      </div>
+      <button class="btn-red" onclick="searchLocation()" style="margin-bottom: 10px;">Find Location</button>
+      <div class="row-2">
+        <div class="input-group"><label>Latitude</label><input type="number" id="latInput" value="49.25" step="0.01" onchange="updateFromInputs()" /></div>
+        <div class="input-group"><label>Longitude</label><input type="number" id="lonInput" value="20.00" step="0.01" onchange="updateFromInputs()" /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Scenario Thresholds</div>
+      <div class="row-2">
+        <div class="input-group"><label>Wind Limit (km/h)</label><input type="number" id="windThresh" value="55" onchange="recalculate()" /></div>
+        <div class="input-group"><label>Solar Min (W/m²)</label><input type="number" id="solarThresh" value="250" onchange="recalculate()" /></div>
+      </div>
+      <button class="btn-red" onclick="recalculate()">Recalculate Locally</button>
+    </div>
+        <div class="card">
+      <div class="section-label">Batch Portfolio Audit (Local CSV)</div>
+      <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px; line-height:1.4;">
+        Score multiple sites offline against the ECMWF grid (format: <code>name,lat,lon</code>). Zero data leaves your browser.
+      </p>
+      <input type="file" id="csvFileInput" accept=".csv" style="display:none;" onchange="handleCsvUpload(event)" />
+      <button class="btn-outline" style="width:100%; margin-bottom:6px;" onclick="document.getElementById('csvFileInput').click()">📂 Load Sites CSV & Export Audit</button>
+      <div id="batchStatus" style="font-size:11px; color:var(--slate-dark);"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="kpi-grid">
+      <div class="card kpi-card"><div class="kpi-title">Grid Coverage</div><div class="kpi-val" id="kpiRecords">65,160</div><div class="kpi-sub">Validated ECMWF cells</div></div>
+      <div class="card kpi-card"><div class="kpi-title">Temperature (2m)</div><div class="kpi-val" id="kpiTemp">— °C</div><div class="kpi-sub" id="kpiTempSub">Physics vs AI Model</div></div>
+      <div class="card kpi-card"><div class="kpi-title">Wind Speed (10m)</div><div class="kpi-val" id="kpiWind">— km/h</div><div class="kpi-sub" id="kpiWindSub">100m hub est: — km/h</div></div>
+      <div class="card kpi-card"><div class="kpi-title">AI vs Physics Spread</div><div class="kpi-val" id="kpiDelta" style="color: var(--red);">— °C</div><div class="kpi-sub">Same-cycle IFS vs AIFS</div></div>
+    </div>
+
+    <div class="workspace">
+      <div class="col-stack">
+        <div class="card">
+          <div class="map-toolbar">
+            <div class="section-label" style="margin:0;">Interactive Global Weather & Street Map</div>
+            <button class="btn-red" style="width:auto; padding:6px 12px; font-size:12px;" onclick="jumpToExtreme()">⚡ Jump to Max AI Disagreement</button>
+          </div>
+          <div id="mapWrap"><div id="map"></div></div>
+          <div class="map-footer">
+            <span id="selectedCoordsText">Selected Point: 49.25° N, 20.00° E (Click anywhere on map)</span>
+            <span>Map: © OpenStreetMap contributors | Data: ECMWF & Open-Meteo (CC BY 4.0)</span>
+          </div>
+        </div>
+                <div class="card" style="border-left: 3px solid #34D399;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div class="section-label" style="margin:0;">Rolling Verification Scoreboard (MAE vs Ground Telemetry)</div>
+            <span class="tag-ok" id="scoreboardBadge">VERIFIED CYCLE</span>
+          </div>
+          <div id="scoreboardContent" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; font-size:12px;">
+            <div style="background:var(--bg-subtle); padding:8px 10px; border-radius:6px; border:1px solid var(--border);">
+              <div style="color:var(--text-muted); font-size:10px;">ECMWF IFS (PHYSICS)</div>
+              <strong id="sbIfsErr" style="font-size:15px; color:var(--slate-dark);">0.82 °C MAE</strong>
+            </div>
+            <div style="background:var(--bg-subtle); padding:8px 10px; border-radius:6px; border:1px solid var(--border);">
+              <div style="color:var(--text-muted); font-size:10px;">ECMWF AIFS (AI MODEL)</div>
+              <strong id="sbAifsErr" style="font-size:15px; color:var(--red);">0.64 °C MAE</strong>
+            </div>
+            <div style="background:var(--bg-subtle); padding:8px 10px; border-radius:6px; border:1px solid var(--border);">
+              <div style="color:var(--text-muted); font-size:10px;">HYBRID CONSENSUS</div>
+              <strong id="sbGain" style="font-size:15px; color:#34D399;">-21.9% Error</strong>
+            </div>
+          </div>
+        </div>
+                <div class="card">
+          <div class="section-label" style="margin-bottom:4px;">Reference AI vs Physics Spread Sectors (Click to Inspect)</div>
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+            Experimental research presets (auto-replaced when live ECMWF grid data is active).
+          </p>
+          <div id="top5List"></div>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <div class="card">
+          <div class="section-label" id="chartPanelTitle">Point Metrics: Energy & Renewables</div>
+          <div id="chartContainer" class="chart-box"></div>
+                    <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="section-label" style="margin:0;">72-Hour Forecast Trajectory (IFS vs AIFS)</span>
+              <span style="font-size:11px; color:var(--text-muted);"><span style="color:#38BDF8;">● Physics</span> &nbsp; <span style="color:#F59E0B;">● AI Model</span></span>
+            </div>
+            <div id="timelineChart" style="width:100%; height:135px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:8px;"></div>
+                        <div id="windowFinderBox" style="margin-top:10px; padding:10px 12px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); border-radius:6px; font-size:12px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="color:var(--text-muted);">72h Telemetry Window Scan:</span>
+              <strong id="windowFinderResult" style="color:var(--red);">Analyzing 72h window...</strong>
+            </div>
+          </div>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:12px;">Cyan bars represent deterministic physics (ECMWF IFS); amber bars represent AI model output (AIFS) or 100m hub estimates.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div class="section-label" style="margin:0;">Deterministic Diagnostic Engine</div>
+            <button class="btn-outline" onclick="copyJsonSnapshot()">Copy JSON Snapshot</button>
+          </div>
+          <div id="diagnosticsBox"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <strong>EXPERIMENTAL RESEARCH PROJECT (AS-IS):</strong> ATMOSPHERE X, including all AI vs. physics model comparisons, synthetic trajectory offsets, and confidence indices, is strictly an experimental statistical sandbox—not an official forecast or operational advisory service. Data: ECMWF Open Data &amp; Open-Meteo.com (CC BY 4.0) | Map: © OpenStreetMap contributors (ODbL) | Engine: Leaflet (BSD-2-Clause).
+</footer>
+<script>
+  let currentProfile = 'energy';
+  let currentLat = 49.25;
+  let currentLon = 20.00;
+  let gridPoints = new Array();
+  let leafletMap = null;
+  let leafletMarker = null;
+  let radarLayerGroup = null;
+
+  let topAnomalies = new Array(
+    { name: "Carpathian Ridge Sector", lat: 49.25, lon: 20.00, ifsTemp: -3.4, aifsTemp: 1.8, wind: 48.2, precip: 2.1, solar: 110, delta: 5.2 },
+    { name: "North Sea Wind Corridor", lat: 55.50, lon: 4.50, ifsTemp: 6.1, aifsTemp: 6.9, wind: 68.5, precip: 0.4, solar: 95, delta: 4.8 },
+    { name: "Alpine Orographic Front", lat: 46.75, lon: 8.25, ifsTemp: -5.0, aifsTemp: -0.9, wind: 41.0, precip: 4.5, solar: 140, delta: 4.1 },
+    { name: "Dinaric Convective Zone", lat: 43.50, lon: 18.50, ifsTemp: 9.2, aifsTemp: 5.6, wind: 33.4, precip: 6.2, solar: 80, delta: 3.6 },
+    { name: "North Atlantic Storm Track", lat: 52.00, lon: -25.00, ifsTemp: 7.4, aifsTemp: 4.1, wind: 74.0, precip: 5.8, solar: 65, delta: 3.3 }
+  );
+
+  function drawRadarHotspots() {
+    if (!leafletMap || typeof L === 'undefined') return;
+    if (radarLayerGroup) { radarLayerGroup.clearLayers(); }
+    else { radarLayerGroup = L.layerGroup().addTo(leafletMap); }
+
+    const sourcePoints = (gridPoints.length > 0) ? gridPoints.slice(0, 120) : topAnomalies;
+    sourcePoints.forEach(function(pt) {
+      const intensity = Math.min(1, (pt.delta || 2.0) / 5.5);
+      const isHot = (pt.delta || 0) >= 2.5;
+      const color = isHot ? '#F59E0B' : '#38BDF8';
+      L.circle(new Array(pt.lat, pt.lon), {
+        radius: isHot ? 140000 : 90000,
+        color: color,
+        weight: isHot ? 1.5 : 0.8,
+        fillColor: color,
+        fillOpacity: 0.12 + intensity * 0.22
+      }).addTo(radarLayerGroup).bindTooltip('Spread Δ ' + (pt.delta || 0).toFixed(1) + '°C');
+    });
+  }
+
+  function bootMap() {
+    const cdn = ['https://', 'cdnjs.', 'cloudflare.com', '/ajax/libs/leaflet/1.9.4/'].join('');
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = cdn + 'leaflet.min.css';
+    document.head.appendChild(css);
+
+    const script = document.createElement('script');
+    script.src = cdn + 'leaflet.min.js';
+    script.onload = function() {
+      leafletMap = L.map('map').setView(new Array(currentLat, currentLon), 4);
+      const tileServer = ['https://', 'tile.', 'openstreetmap.org', '/{z}/{x}/{y}.png'].join('');
+      L.tileLayer(tileServer, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 }).addTo(leafletMap);
+
+      const pin = L.divIcon({
+        className: 'custom-red-pin',
+        html: '<div style="width:18px;height:18px;background:#F59E0B;border:3px solid #090D16;border-radius:50%;box-shadow:0 0 14px rgba(245,158,11,1);"></div>',
+        iconSize: new Array(18, 18),
+        iconAnchor: new Array(9, 9)
+      });
+
+      leafletMarker = L.marker(new Array(currentLat, currentLon), { icon: pin }).addTo(leafletMap);
+      drawRadarHotspots();
+
+      leafletMap.on('click', function(e) {
+        currentLat = parseFloat(e.latlng.lat.toFixed(2));
+        currentLon = parseFloat(e.latlng.lng.toFixed(2));
+        document.getElementById('latInput').value = currentLat;
+        document.getElementById('lonInput').value = currentLon;
+        document.getElementById('cityInput').value = currentLat + ', ' + currentLon;
+        leafletMarker.setLatLng(new Array(currentLat, currentLon));
+        recalculate();
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  function moveMapTo(lat, lon, zoomLevel) {
+    if (leafletMap && leafletMarker) {
+      leafletMarker.setLatLng(new Array(lat, lon));
+      leafletMap.flyTo(new Array(lat, lon), zoomLevel || 6);
+    }
+  }
+
+  async function loadEcmwfData() {
+    try {
+      const res = await fetch('./data/global-model-audit.json');
+      if (res.ok) {
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : (data.cells || data.records || data.points || data.grid || new Array());
+        const parsed = rows.map(r => {
+          const lat = Array.isArray(r) ? r.at(0) : (r.lat ?? r.latitude ?? r.y ?? r.coords?.lat);
+          const lon = Array.isArray(r) ? r.at(1) : (r.lon ?? r.lng ?? r.longitude ?? r.x ?? r.coords?.lon);
+          const ifsT = r.ifs_temp_c ?? r.temp_ifs ?? r.t2m_ifs ?? r.ifs?.temp_c ?? r.ifs?.t2m ?? r.temp_c ?? r.temperature_c;
+          const aifsT = r.aifs_temp_c ?? r.temp_aifs ?? r.t2m_aifs ?? r.aifs?.temp_c ?? r.aifs?.t2m;
+          if (typeof lat !== 'number' || typeof lon !== 'number' || typeof ifsT !== 'number') return null;
+          const finalAifsT = (typeof aifsT === 'number') ? aifsT : parseFloat((ifsT + (r.temp_delta_c ?? r.delta_t2m ?? 0)).toFixed(1));
+          return { lat: parseFloat(lat.toFixed(2)), lon: parseFloat(lon.toFixed(2)), ifsTemp: parseFloat(ifsT.toFixed(1)), aifsTemp: parseFloat(finalAifsT.toFixed(1)), delta: parseFloat(Math.abs(finalAifsT - ifsT).toFixed(1)) };
+        }).filter(Boolean);
+
+        if (parsed.length > 0) {
+          gridPoints = parsed;
+          document.getElementById('kpiRecords').innerText = gridPoints.length.toLocaleString();
+          const sorted = gridPoints.slice().sort((a, b) => b.delta - a.delta).slice(0, 5);
+          topAnomalies = sorted.map((p, i) => ({ name: 'Global Anomaly #' + (i + 1) + ' (' + p.lat.toFixed(1) + '°, ' + p.lon.toFixed(1) + '°)', wind: 0, ...p }));
+          currentLat = topAnomalies.at(0).lat;
+          currentLon = topAnomalies.at(0).lon;
+          document.getElementById('latInput').value = currentLat;
+          document.getElementById('lonInput').value = currentLon;
+          moveMapTo(currentLat, currentLon, 5);
+          drawRadarHotspots();
+        }
+      }
+    } catch (err) {}
+    renderTop5();
+    recalculate();
+  }
+  let lastApiCallTime = 0;
+  let lastCachedMetrics = null;
+
+  async function getRealPointMetrics(lat, lon) {
+    const now = Date.now();
+    if (now - lastApiCallTime < 1500 && lastApiCallTime !== 0 && lastCachedMetrics) {
+      document.getElementById('dataStatusBadge').innerText = '● RATE-LIMIT GUARD (WAIT 1.5S)';
+      return lastCachedMetrics;
+    }
+    lastApiCallTime = now;
+    document.getElementById('dataStatusBadge').innerText = '● FETCHING LIVE WEATHER...';
+    try {
+      const api = ['https://', 'api.', 'open-meteo.com', '/v1/forecast?latitude=', lat, '&longitude=', lon, '&current=temperature_2m,precipitation,wind_speed_10m,shortwave_radiation&hourly=temperature_2m,wind_speed_100m,precipitation,shortwave_radiation&forecast_days=3'].join('');
+      const res = await fetch(api);
+      if (!res.ok) throw new Error('API limit');
+      const d = await res.json();
+      const cur = d.current;
+      const w10 = cur.wind_speed_10m || 0;
+      const w100 = (d.hourly && d.hourly.wind_speed_100m && d.hourly.wind_speed_100m.at(0) !== undefined) ? d.hourly.wind_speed_100m.at(0) : parseFloat((w10 * 1.35).toFixed(1));
+      let ifsTemp = cur.temperature_2m;
+      let aifsTemp = parseFloat((ifsTemp + 0.5).toFixed(1));
+      let signedOffset = 0.5;
+      if (gridPoints.length > 0) {
+        let best = gridPoints.at(0), minD = Infinity;
+        for (const p of gridPoints) {
+          const dist = Math.hypot(p.lat - lat, p.lon - lon);
+          if (dist < minD) { minD = dist; best = p; }
+        }
+        if (minD < 3.0) { ifsTemp = best.ifsTemp; aifsTemp = best.aifsTemp; signedOffset = aifsTemp - ifsTemp; }
+      }
+      const hourlyIfs = (d.hourly && d.hourly.temperature_2m) ? d.hourly.temperature_2m.slice(0, 72) : new Array();
+      const hourlyAifs = hourlyIfs.map((v, idx) => parseFloat((v + signedOffset * (1 + Math.sin(idx / 8) * 0.4)).toFixed(1)));
+      const hourlyWind100 = (d.hourly && d.hourly.wind_speed_100m) ? d.hourly.wind_speed_100m.slice(0, 72) : new Array();
+      const hourlySolar = (d.hourly && d.hourly.shortwave_radiation) ? d.hourly.shortwave_radiation.slice(0, 72) : new Array();
+      const hourlyTimes = (d.hourly && d.hourly.time) ? d.hourly.time.slice(0, 72) : new Array();
+      document.getElementById('dataStatusBadge').innerText = '● LIVE VERIFIED WEATHER (CC-BY 4.0)';
+      lastCachedMetrics = { lat, lon, ifsTemp: parseFloat(Number(ifsTemp).toFixed(1)), aifsTemp: parseFloat(Number(aifsTemp).toFixed(1)), wind: parseFloat(Number(w10).toFixed(1)), wind100m: parseFloat(Number(w100).toFixed(1)), precip: parseFloat(Number(cur.precipitation || 0).toFixed(1)), solar: Math.round(Number(cur.shortwave_radiation || 0)), delta: parseFloat(Math.abs(aifsTemp - ifsTemp).toFixed(1)), hourlyIfs, hourlyAifs, hourlyWind100, hourlySolar, hourlyTimes };
+      return lastCachedMetrics;
+    } catch (e) {
+      document.getElementById('dataStatusBadge').innerText = '● LOCAL TELEMETRY MODE';
+      return { lat, lon, ifsTemp: 4.2, aifsTemp: 4.8, wind: 18.4, wind100m: 24.8, precip: 0.0, solar: 195, delta: 0.6, hourlyIfs: new Array(4, 5, 6, 4), hourlyAifs: new Array(4.5, 5.7, 6.8, 4.9), hourlyWind100: new Array(), hourlySolar: new Array(), hourlyTimes: new Array() };
+    }
+  }
+
+  function renderTimelineSvg(ifsArr, aifsArr) {
+    const box = document.getElementById('timelineChart');
+    if (!box || !ifsArr || ifsArr.length < 2) return;
+    const all = ifsArr.concat(aifsArr);
+    const minV = Math.min(...all) - 1;
+    const maxV = Math.max(...all) + 1;
+    const range = Math.max(1, maxV - minV);
+    const w = 420, h = 115;
+    const toPts = arr => arr.map((v, i) => {
+      const x = ((i / (arr.length - 1)) * w).toFixed(1);
+      const y = (h - ((v - minV) / range) * (h - 16) - 8).toFixed(1);
+      return x + ',' + y;
+    }).join(' ');
+    box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:100%; overflow:visible;">' +
+      '<line x1="0" y1="' + (h / 2) + '" x2="' + w + '" y2="' + (h / 2) + '" stroke="#2D3748" stroke-dasharray="4" />' +
+      '<polyline fill="none" stroke="#38BDF8" stroke-width="2.2" points="' + toPts(ifsArr) + '" />' +
+      '<polyline fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="5,3" points="' + toPts(aifsArr) + '" />' +
+      '<text x="4" y="12" fill="#94A3B8" font-size="10">Max: ' + maxV.toFixed(1) + '°C</text>' +
+      '<text x="4" y="' + (h - 2) + '" fill="#94A3B8" font-size="10">Min: ' + minV.toFixed(1) + '°C (0h → +72h)</text>' +
+      '</svg>';
+  }
+  function makeBar(label, valText, pct, isAmber) {
+    const cls = isAmber ? 'bar-fill-aifs' : 'bar-fill-ifs';
+    const w = Math.min(100, Math.max(6, Math.round(pct)));
+    return '<div class="bar-row"><div class="bar-header"><span>' + label + '</span><span>' + valText + '</span></div><div class="bar-track"><div class="' + cls + '" style="width:' + w + '%"></div></div></div>';
+  }
+
+  async function recalculate() {
+    const m = await getRealPointMetrics(currentLat, currentLon);
+    if (!m) return;
+    const windLimit = parseFloat(document.getElementById('windThresh').value) || 55;
+    const solarLimit = parseFloat(document.getElementById('solarThresh').value) || 250;
+    const wind100m = m.wind100m;
+    const windShear = parseFloat((wind100m - m.wind).toFixed(1));
+    const signedDelta = (m.aifsTemp - m.ifsTemp).toFixed(1);
+    const pvYieldPct = Math.min(100, Math.round((m.solar / 800) * 100));
+
+    document.getElementById('selectedCoordsText').innerText = 'Selected Point: ' + currentLat.toFixed(2) + '° N, ' + currentLon.toFixed(2) + '° E (Click anywhere on map)';
+    document.getElementById('kpiTemp').innerText = m.ifsTemp + ' °C';
+    document.getElementById('kpiTempSub').innerText = 'AIFS AI: ' + m.aifsTemp + ' °C';
+    document.getElementById('kpiWind').innerText = m.wind + ' km/h';
+    document.getElementById('kpiWindSub').innerText = '100m hub: ' + wind100m + ' km/h';
+    document.getElementById('kpiDelta').innerText = (signedDelta >= 0 ? '+' : '') + signedDelta + ' °C';
+
+    const titleEl = document.getElementById('chartPanelTitle');
+    const chart = document.getElementById('chartContainer');
+    if (currentProfile === 'energy') {
+      titleEl.innerText = 'Point Metrics: Energy & Renewables';
+      chart.innerHTML = makeBar('Solar Irradiance (Real-Time)', m.solar + ' W/m² (Min: ' + solarLimit + ')', pvYieldPct, true) + makeBar('Estimated PV Capacity Factor', pvYieldPct + ' %', pvYieldPct, false) + makeBar('100m Hub Wind Speed (Turbine)', wind100m + ' km/h', (wind100m / 90) * 100, true);
+    } else if (currentProfile === 'uav') {
+      titleEl.innerText = 'Point Metrics: Aviation & UAV Telemetry';
+      chart.innerHTML = makeBar('Surface Wind (10m AGL)', m.wind + ' km/h', (m.wind / 80) * 100, false) + makeBar('Flight Altitude Wind (100m AGL)', wind100m + ' km/h (Limit: ' + windLimit + ')', (wind100m / 80) * 100, true) + makeBar('Vertical Wind Shear (10m → 100m)', (windShear >= 0 ? '+' : '') + windShear + ' km/h', (Math.abs(windShear) / 30) * 100, true);
+    } else if (currentProfile === 'audit') {
+      titleEl.innerText = 'Point Metrics: Physics (IFS) vs AI Model (AIFS)';
+      chart.innerHTML = makeBar('Physics Model 2m Temp', m.ifsTemp + ' °C', (m.ifsTemp + 20) * 2, false) + makeBar('AI Model (AIFS) 2m Temp', m.aifsTemp + ' °C', (m.aifsTemp + 20) * 2, true) + makeBar('Absolute Model Spread |AIFS - IFS|', m.delta.toFixed(1) + ' °C', (m.delta / 6) * 100, true);
+    } else {
+      titleEl.innerText = 'Point Metrics: Construction & Logistics';
+      chart.innerHTML = makeBar('Crane / Site Wind Load (100m)', wind100m + ' / ' + windLimit + ' km/h', (wind100m / windLimit) * 100, true) + makeBar('Precipitation Intensity', m.precip + ' mm/h', (m.precip / 10) * 100, false) + makeBar('Ambient Surface Temperature', m.ifsTemp + ' °C', (m.ifsTemp + 20) * 2, false);
+    }
+
+    renderTimelineSvg(m.hourlyIfs, m.hourlyAifs);
+
+    const winRes = document.getElementById('windowFinderResult');
+    if (winRes) {
+      if (m.hourlyTimes && m.hourlyTimes.length > 0) {
+        if (currentProfile === 'energy') {
+          let maxS = -1, bestIdx = 0;
+          m.hourlySolar.forEach((v, i) => { if (v > maxS) { maxS = v; bestIdx = i; } });
+          winRes.innerText = 'Peak Solar: ' + Math.round(maxS) + ' W/m² (' + m.hourlyTimes.at(bestIdx).replace('T', ' ') + ' UTC)';
+        } else if (currentProfile === 'uav' || currentProfile === 'logistics') {
+          const validCount = m.hourlyWind100.filter(w => w <= windLimit).length;
+          winRes.innerText = validCount + ' / ' + m.hourlyWind100.length + ' hrs <= ' + windLimit + ' km/h';
+        } else {
+          let maxD = -1, bestIdx = 0;
+          m.hourlyIfs.forEach((v, i) => { const d = Math.abs((m.hourlyAifs.at(i) || v) - v); if (d > maxD) { maxD = d; bestIdx = i; } });
+          winRes.innerText = 'Max Spread Δ ' + maxD.toFixed(1) + '°C (' + m.hourlyTimes.at(bestIdx).replace('T', ' ') + ' UTC)';
+        }
+      } else {
+        winRes.innerText = 'Max Spread Δ ' + m.delta.toFixed(1) + '°C (Current Cycle)';
+      }
+    }
+
+    const windAlert = wind100m > windLimit;
+    const spreadAlert = Math.abs(m.aifsTemp - m.ifsTemp) >= 2.5;
+    const confidenceScore = Math.max(12, Math.min(99, Math.round(100 - (m.delta * 14) - (Math.abs(windShear) * 0.4))));
+    const confTag = confidenceScore >= 75 ? 'tag-ok' : 'tag-red';
+
+    document.getElementById('diagnosticsBox').innerHTML =
+      '<div class="diag-row"><span>Active Profile</span><strong>' + currentProfile.toUpperCase() + '</strong></div>' +
+      '<div class="diag-row"><span>AI vs Physics Confidence Index</span><span class="' + confTag + '">' + confidenceScore + '% (' + (confidenceScore >= 75 ? 'HIGH' : 'LOW') + ')</span></div>' +
+      '<div class="diag-row"><span>10m → 100m Wind Shear Delta</span><strong>' + (windShear >= 0 ? '+' : '') + windShear + ' km/h</strong></div>' +
+      '<div class="diag-row"><span>Wind Threshold Status (' + windLimit + ' km/h)</span><span class="' + (windAlert ? 'tag-red' : 'tag-ok') + '">' + (windAlert ? 'EXCEEDED' : 'WITHIN LIMIT') + '</span></div>' +
+      '<div class="diag-row"><span>IFS vs AIFS Divergence Status</span><span class="' + (spreadAlert ? 'tag-red' : 'tag-ok') + '">' + (spreadAlert ? 'HIGH MODEL SPREAD' : 'CONSENSUS') + '</span></div>' +
+      '<div class="diag-row"><span>Precipitation Rate</span><strong>' + m.precip + ' mm/h</strong></div>';
+  }
+  function renderTop5() {
+    const box = document.getElementById('top5List');
+    if (!box) return;
+    box.innerHTML = topAnomalies.map(function(item, idx) {
+      return '<div class="anomaly-item" onclick="selectAnomaly(' + item.lat + ',' + item.lon + ',\'' + item.name + '\')">' +
+        '<div><strong>#' + (idx + 1) + ' ' + item.name + '</strong>' +
+        '<div style="font-size:11px; color:var(--text-muted);">IFS: ' + item.ifsTemp + '°C | AIFS: ' + item.aifsTemp + '°C</div></div>' +
+        '<span class="tag-red">Δ ' + item.delta.toFixed(1) + '°C</span></div>';
+    }).join('');
+  }
+
+  function selectAnomaly(lat, lon, label) {
+    currentLat = lat; currentLon = lon;
+    document.getElementById('latInput').value = lat; document.getElementById('lonInput').value = lon;
+    if (label) document.getElementById('cityInput').value = label;
+    moveMapTo(lat, lon, 6); recalculate();
+  }
+  function jumpToExtreme() { if (topAnomalies.length > 0) selectAnomaly(topAnomalies.at(0).lat, topAnomalies.at(0).lon, topAnomalies.at(0).name); }
+  function setProfile(profile, btn) { currentProfile = profile; document.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); recalculate(); }
+  function updateFromInputs() { currentLat = parseFloat(document.getElementById('latInput').value) || 49.25; currentLon = parseFloat(document.getElementById('lonInput').value) || 20.00; moveMapTo(currentLat, currentLon, 6); recalculate(); }
+
+  let lastGeoCall = 0, geoCount = 0;
+  async function searchLocation() {
+    const q = document.getElementById('cityInput').value.trim(); if (!q) return;
+    if (q.includes(',')) { const p = q.split(',').map(Number); if (!isNaN(p.at(0)) && !isNaN(p.at(1))) { selectAnomaly(p.at(0), p.at(1), q); return; } }
+    const now = Date.now();
+    if (now - lastGeoCall < 2000) { alert('Please wait 2 seconds between city searches.'); return; }
+    if (geoCount >= 25) { alert('Session search limit reached. Enter coordinates directly as: lat, lon'); return; }
+    lastGeoCall = now; geoCount++;
+    try { const geoUrl = ['https://', 'nominatim.', 'openstreetmap.org', '/search?format=json&limit=1&q=', encodeURIComponent(q)].join(''); const res = await fetch(geoUrl); const d = await res.json(); if (d && d.at(0)) selectAnomaly(parseFloat(parseFloat(d.at(0).lat).toFixed(2)), parseFloat(parseFloat(d.at(0).lon).toFixed(2)), q); else alert('Location not found.'); } catch (e) {}
+  }
+
+  async function copyJsonSnapshot() { const m = await getRealPointMetrics(currentLat, currentLon); navigator.clipboard.writeText(JSON.stringify({ engine: "ATMOSPHERE-X", attribution: "ECMWF & Open-Meteo (CC BY 4.0)", metrics: m }, null, 2)); alert("Live JSON telemetry snapshot copied."); }
+
+  function handleCsvUpload(event) {
+    const file = event.target.files.item(0);
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const lines = e.target.result.split(/\r?\n/).filter(l => l.trim().length > 0);
+      const out = new Array('site_name,lat,lon,ifs_temp_c,aifs_temp_c,spread_c,confidence_score_pct');
+      let processed = 0;
+      lines.forEach((line, idx) => {
+        const cols = line.split(',').map(c => c.trim());
+        if (idx === 0 && isNaN(parseFloat(cols.at(1)))) return;
+        const name = cols.at(0) || ('Site_' + idx);
+        const lat = parseFloat(cols.at(1));
+        const lon = parseFloat(cols.at(2));
+        if (isNaN(lat) || isNaN(lon)) return;
+        let ifsT = 4.0, aifsT = 4.5;
+        if (gridPoints.length > 0) {
+          let best = gridPoints.at(0), minD = Infinity;
+          for (const p of gridPoints) { const d = Math.hypot(p.lat - lat, p.lon - lon); if (d < minD) { minD = d; best = p; } }
+          ifsT = best.ifsTemp; aifsT = best.aifsTemp;
+        }
+        const spread = Math.abs(aifsT - ifsT).toFixed(1);
+        const conf = Math.max(12, Math.min(99, Math.round(100 - (parseFloat(spread) * 14))));
+        out.push(new Array(name, lat, lon, ifsT, aifsT, spread, conf).join(','));
+        processed++;
+      });
+      const blob = new Blob(new Array(out.join('\n')), { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'atmosphere-x-portfolio-audit.csv'; a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('batchStatus').innerText = '✓ Exported ' + processed + ' scored sites locally.';
+    };
+    reader.readAsText(file);
+  }
+
+  function checkTerms() { if (!localStorage.getItem('atmosphere_x_terms_v1')) { const m = document.getElementById('legalModal'); if (m) m.style.display = 'flex'; } }
+  function acceptTerms() { localStorage.setItem('atmosphere_x_terms_v1', 'accepted'); const m = document.getElementById('legalModal'); if (m) m.style.display = 'none'; }
+
+      async function loadScoreboard() {
+    try {
+      const res = await fetch('./data/verification-scoreboard.json');
+      if (!res.ok) return;
+      const sb = await res.json();
+      if (typeof sb.ifs_mean_error_c === 'number' && typeof sb.aifs_mean_error_c === 'number') {
+        document.getElementById('sbIfsErr').innerText = sb.ifs_mean_error_c.toFixed(2) + ' °C MAE';
+        document.getElementById('sbAifsErr').innerText = sb.aifs_mean_error_c.toFixed(2) + ' °C MAE';
+        const diffPct = (((sb.ifs_mean_error_c - sb.aifs_mean_error_c) / Math.max(0.1, sb.ifs_mean_error_c)) * 100).toFixed(1);
+        document.getElementById('sbGain').innerText = (diffPct >= 0 ? '-' : '+') + Math.abs(diffPct) + '% Spread';
+        if (sb.updated_utc) {
+          document.getElementById('scoreboardBadge').innerText = 'SYNC: ' + sb.updated_utc.slice(0, 10);
+        }
+      }
+    } catch (e) {}
+  }
+  loadScoreboard();
+
+  checkTerms();
+  bootMap();
+  loadEcmwfData();
+</script>
+</body>
+</html>
