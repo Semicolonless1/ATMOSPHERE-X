@@ -1,0 +1,38 @@
+{
+  "updated_utc": "2026-12-18T13:25:45Z",
+  "attribution": "Real-time telemetry verification via Open-Meteo & ECMWF Open Data (CC BY 4.0)",
+  "ifs_mean_error_c": 3.14,
+  "aifs_mean_error_c": 1.48,
+  "sites": [
+    {
+      "site": "North_Sea_Offshore",
+      "observed_c": 9.5,
+      "ifs_mae_c": 3.4,
+      "aifs_mae_c": 2.6
+    },
+    {
+      "site": "Carpathian_Ridge",
+      "observed_c": 0.8,
+      "ifs_mae_c": 4.2,
+      "aifs_mae_c": 1.0
+    },
+    {
+      "site": "Alpine_Front",
+      "observed_c": 1.5,
+      "ifs_mae_c": 6.5,
+      "aifs_mae_c": 2.4
+    },
+    {
+      "site": "Iberian_Solar_Hub",
+      "observed_c": 14.3,
+      "ifs_mae_c": 0.1,
+      "aifs_mae_c": 0.5
+    },
+    {
+      "site": "Baltic_Wind_Zone",
+      "observed_c": 5.0,
+      "ifs_mae_c": 1.5,
+      "aifs_mae_c": 0.9
+    }
+  ]
+}
